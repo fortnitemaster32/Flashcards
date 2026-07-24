@@ -1,0 +1,9 @@
+# Build artifacts from pdflatex
+build/
+
+# Generated Anki TSV files (reproducible from .tex sources)
+*.tsv
+
+# Python cache files
+__pycache__/
+*.pyc

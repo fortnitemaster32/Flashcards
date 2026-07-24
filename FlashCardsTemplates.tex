@@ -1,0 +1,56 @@
+% ============================================================
+% FlashCards Templates — LaTeX source for Anki card generation
+% ============================================================
+% This file defines the question/answer environments used by
+% tex2anki.py to extract flash cards into a TSV file for Anki.
+%
+% Usage:
+%   1. Write each card as a <question> block followed by an
+%      <answer> block inside \begin{document}...\end{document}.
+%   2. Compile with pdflatex to verify formatting.
+%   3. Run:  python3 tex2anki.py yourfile.tex
+%      This produces output/yourfile.tsv  (one line per card,
+%      tab-separated, ready for Anki import).
+%
+% Notes:
+%   - Math inside $...$ is auto-converted to \(...\) for Anki's
+%     MathJax support.  Use $$...$$ for display math if needed.
+%   - The .tsv output is UTF-8 with no header row.
+%   - Cards appear in the same order as in the .tex file.
+% ============================================================
+
+\documentclass{article}
+\usepackage{amsmath}
+
+% --- question environment ---
+% Usage: \begin{question} ... \end{question}
+\newenvironment{question}
+  {\par\noindent\textbf{Question:} \itshape}
+  {\par\vspace{1em}}
+
+% --- answer environment ---
+% Usage: \begin{answer} ... \end{answer}
+\newenvironment{answer}
+  {\par\noindent\textbf{Answer:}}
+  {\par\vspace{2em}}
+
+\begin{document}
+
+% Replace the examples below with your own cards.
+% Keep every \begin{question} paired with a \begin{answer}.
+
+\begin{question}
+  Sample question text here.
+\end{question}
+\begin{answer}
+  Sample answer text here.
+\end{answer}
+
+\begin{question}
+  Another question — can include $x^2 + y^2 = z^2$ inline.
+\end{question}
+\begin{answer}
+  Another answer with $\frac{a}{b}$ math.
+\end{answer}
+
+\end{document}
